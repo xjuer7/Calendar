@@ -1,0 +1,47 @@
+@mixin button-base() {
+  width: 100%;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-wrap: nowrap;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@mixin button-styled() {
+    border-radius: 20px;
+    font-weight: 600;
+    border: 2px solid transparent;
+    background:
+        linear-gradient(#e8e8e8, #fff) padding-box,
+linear-gradient(#e4e4e4, #dcdcdc, #e8e8e8) border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  gap: 5px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@mixin box-shadow() {
+  box-shadow: 0px 2px 5px rgba(140, 137, 137, 0.27);
+}
+
+@mixin button-bg-green() {
+  background:
+      linear-gradient(#b8cbaf, #ebffe8) padding-box, linear-gradient(#ebf6ea, #95aa88, #e5fbda) border-box;
+}
+
+@mixin button-bg-white() {
+  background:
+      linear-gradient(#fff, #fff) padding-box, linear-gradient(#ebf6ea, #95aa88, #e5fbda) border-box;
+}

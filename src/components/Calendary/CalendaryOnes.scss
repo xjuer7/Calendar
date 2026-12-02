@@ -1,0 +1,289 @@
+@use '../../styles/mixins' as *;
+
+.calendar__content {
+  overflow: hidden;
+}
+
+
+.calendary {
+  position: absolute;
+    z-index: 10;
+    top: calc(100% + 10px);
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  gap: 5px;
+  flex-direction: column;
+  padding: 10px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px;
+
+  & .btn_click {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    box-shadow: 0 0 4px rgba(0,0,0,0.2);
+    font-size: 26px;
+    padding: 5px 5px 9px;
+    color: rgba(0,0,0,0.3);
+    border: 1px solid transparent;
+  }
+}
+
+
+.monthYear_wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.monthYear {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.btn_click-down {
+  width: 5px;
+  height: 5px;
+  transform: rotate(90deg) translateY(-3px);
+  opacity: 0.5;
+  font-size: 20px;
+   display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  &.up {
+    transform: rotate(270deg) translateY(0px);
+  }
+}
+
+
+.month-picker {
+    width: 200px;
+    margin: 0 auto;
+    padding: 5px 0;
+    animation-duration: 0.3s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+}
+
+.picker-year {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+
+    & button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 20px;
+  }
+}
+
+
+.picker-months {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+
+    & button {
+      @include button-base;
+      justify-content: center;
+      border-radius: 30px;
+      font-size: 12px;
+
+  color: #565656;
+  transition: color .3s ease-in-out;
+
+  &.active {
+    @include button-bg-green;
+    color: black;
+    border: 1px solid transparent;
+  }
+  }
+}
+ 
+.days {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 5px 0;
+}
+
+.day {
+  text-align: center;
+  padding: 5px;
+  color: #000;
+  opacity: 0.3;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-content: center;
+  align-items: center;
+  row-gap: 5px;
+  column-gap: 5px;
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.dates.slide-next {
+  animation-name: slideNext;
+}
+.dates.slide-prev {
+  animation-name: slidePrev;
+}
+
+.month-picker.slide-down {
+  animation-name: slideDown;
+}
+
+.dates.slide-up {
+  animation-name: slideUp;
+}
+
+.date {
+  background-color: transparent;
+  border: none;
+  padding: 2px 2px;
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+  cursor: pointer;
+  justify-self: center;
+  color: #000;
+  border-radius: 30px;
+  font-weight: 500;
+  user-select: none;
+  touch-action: none;
+  transition: background .15s ease;
+}
+
+.other-month {
+  opacity: 0.3;
+}
+
+.active {
+  @include button-bg-white;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+
+.has-record {
+  background-color: #E1EFB4;
+}
+
+.active.has-record {
+  background:
+      linear-gradient(#E1EFB4, #E1EFB4) padding-box, linear-gradient(#ebf6ea, #95aa88, #e5fbda) border-box;
+}
+
+.in-range {
+  background: #ecf2e5;
+  font-weight: 600;
+
+   
+}
+
+.select {
+  border: 2px solid transparent;
+  border-radius: 50%;
+  @include button-bg-green;
+  }
+
+.footer {
+  align-self: flex-end;
+}
+
+.btn_confirm {
+  @include button-base;
+  @include box-shadow;
+  font-size: 12px;
+  width: fit-content;
+  border-radius: 30px;
+
+  &:active:not(:disabled) {
+    @include button-bg-green;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+
+
+@keyframes slideNext {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slidePrev {
+  from {
+    opacity: 0;
+    transform: translateX(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
